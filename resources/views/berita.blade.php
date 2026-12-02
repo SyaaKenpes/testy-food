@@ -21,7 +21,7 @@
         @include('layouts.navbar')
 
         <!-- Judul Banner -->
-        <div class="mt-auto pb-40  w-full">
+        <div class="mt-auto pb-40 w-full">
             <h1 class="text-white text-4xl md:text-5xl font-black uppercase tracking-wide">
                 BERITA KAMI
             </h1>
@@ -32,7 +32,6 @@
     <section class="w-full py-24 bg-white">
         <div class="max-w-7xl mx-auto px-6 md:px-12">
             @php
-                // Mengambil berita pertama sebagai berita utama jika data dari database tersedia
                 $mainBerita = isset($beritas) && count($beritas) > 0 ? $beritas->first() : null;
             @endphp
 
@@ -52,17 +51,18 @@
                         {{ $mainBerita ? $mainBerita->judul : 'APA SAJA MAKANAN KHAS NUSANTARA?' }}
                     </h2>
                     <p class="text-gray-600 text-base md:text-lg leading-relaxed">
-                        {{ $mainBerita ? $mainBerita->deskripsi : 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ornare, augue eu rutrum commodo, dui diam convallis arcu, eget consectetur ex sem eget lacus. Nullam vitae dignissim neque, vel luctus ex. Fusce sit amet viverra ante.' }}
-                    </p>
-                    <p class="text-gray-600 text-base md:text-lg leading-relaxed">
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ornare, augue eu rutrum
-                        commodo, dui diam convallis arcu, eget consectetur ex sem eget lacus.
+                        {{ $mainBerita ? $mainBerita->deskripsi : 'Lorem ipsum dolor sit amet, consectetur adipiscing elit...' }}
                     </p>
                     <div class="pt-4">
-                        <a href="#"
-                            class="inline-block bg-black text-white text-xs md:text-sm font-bold tracking-widest uppercase px-10 py-4 shadow-md transition-transform duration-300 hover:scale-105">
+                        <button
+                            onclick="openNewsModal(
+                            '{{ $mainBerita ? addslashes($mainBerita->judul) : 'APA SAJA MAKANAN KHAS NUSANTARA?' }}',
+                            '{{ $mainBerita ? asset($mainBerita->img) : asset('img/berita1.jpg') }}',
+                            '{{ $mainBerita ? addslashes($mainBerita->deskripsi) : 'Lorem ipsum dolor sit amet...' }}'
+                        )"
+                            class="bg-black text-white text-xs md:text-sm font-bold tracking-widest uppercase px-10 py-4 shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer">
                             BACA SELENGKAPNYA
-                        </a>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -72,7 +72,6 @@
     <!-- 3. BERITA LAINNYA (GRID SECTION) -->
     <section class="w-full bg-gray-100 py-24">
         <div class="max-w-7xl mx-auto px-6 md:px-12">
-            <!-- Judul Section -->
             <h2 class="text-3xl md:text-4xl font-black text-black uppercase tracking-wide mb-12">
                 BERITA LAINNYA
             </h2>
@@ -98,48 +97,77 @@
                                 </div>
                             </div>
                             <div class="px-6 pb-6 pt-1 flex items-center justify-between">
-                                <a href="#"
-                                    class="text-amber-500 hover:text-amber-600 text-xs font-semibold transition">
+                                <button
+                                    onclick="openNewsModal(
+                                    '{{ addslashes($item->judul) }}',
+                                    '{{ asset($item->img) }}',
+                                    '{{ addslashes($item->deskripsi) }}'
+                                )"
+                                    class="text-amber-500 hover:text-amber-600 text-xs font-semibold transition cursor-pointer">
                                     Baca selengkapnya
-                                </a>
+                                </button>
                                 <span class="text-gray-400 font-bold tracking-widest text-sm">•••</span>
                             </div>
                         </div>
                     @endforeach
                 @else
-                    @for ($i = 0; $i < 8; $i++)
-                        <div
-                            class="bg-white rounded-2xl shadow-[0_4px_20px_rgb(0,0,0,0.05)] overflow-hidden flex flex-col justify-between border border-gray-100 transition-transform duration-300 hover:scale-105">
-                            <div>
-                                <div class="h-48 w-full overflow-hidden">
-                                    <img src="{{ asset('img/berita2.jpg') }}"
-                                        alt="Dummy Berita" class="w-full h-full object-cover">
-                                </div>
-                                <div class="p-6">
-                                    <h3 class="text-lg font-extrabold text-black uppercase mb-3 line-clamp-1">
-                                        LOREM IPSUM
-                                    </h3>
-                                    <p class="text-gray-600 text-sm leading-relaxed line-clamp-3">
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ornare, augue
-                                        eu rutrum commodo.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="px-6 pb-6 pt-1 flex items-center justify-between">
-                                <a href="#"
-                                    class="text-amber-500 hover:text-amber-600 text-xs font-semibold transition">
-                                    Baca selengkapnya
-                                </a>
-                                <span class="text-gray-400 font-bold tracking-widest text-sm">•••</span>
-                            </div>
-                        </div>
-                    @endfor
+                    <div class="col-span-full text-center py-10 text-gray-500">
+                        Belum ada berita lainnya.
+                    </div>
                 @endif
             </div>
         </div>
     </section>
 
-    <!-- 4. FOOTER (Menggunakan Layout Terpisah) -->
+    <!-- 4. MODAL POP-UP BACA SELENGKAPNYA (Hidden by default using 'hidden' class) -->
+    <div id="newsModal"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 md:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+
+            <!-- Konten Modal: Gambar -->
+            <div class="w-full h-64 md:h-80 rounded-2xl overflow-hidden mb-6 shadow-md">
+                <img id="modalImage" src="" alt="Detail Berita" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Konten Modal: Judul -->
+            <h3 id="modalTitle" class="text-2xl md:text-3xl font-black text-black uppercase mb-4"></h3>
+
+            <!-- Konten Modal: Deskripsi Lengkap -->
+            <p id="modalDesc" class="text-gray-600 text-base md:text-lg leading-relaxed whitespace-pre-line"></p>
+
+            <!-- Tombol Tutup Bawah -->
+            <div class="mt-8 text-right">
+                <button onclick="closeNewsModal()"
+                    class="bg-black text-white text-xs font-bold tracking-widest uppercase px-6 py-3 rounded-xl hover:bg-gray-800 transition cursor-pointer">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. JAVASCRIPT SEDERHANA UNTUK MODAL -->
+    <script>
+        function openNewsModal(title, image, desc) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalImage').src = image;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('newsModal').classList.remove('hidden');
+        }
+
+        function closeNewsModal() {
+            document.getElementById('newsModal').classList.add('hidden');
+        }
+
+        // Tutup modal jika klik di luar kotak putih modal
+        window.onclick = function(event) {
+            const modal = document.getElementById('newsModal');
+            if (event.target === modal) {
+                closeNewsModal();
+            }
+        }
+    </script>
+
+    <!-- 6. FOOTER -->
     @include('layouts.app')
 
 </body>

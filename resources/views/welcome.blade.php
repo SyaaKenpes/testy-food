@@ -201,16 +201,21 @@
                                     <h3 class="text-2xl md:text-3xl font-extrabold text-black uppercase mb-4">
                                         {{ $mainBerita->judul }}
                                     </h3>
-                                    <p class="text-gray-600 text-lg leading-relaxed">
+                                    <p class="text-gray-600 text-lg leading-relaxed line-clamp-4">
                                         {{ $mainBerita->deskripsi }}
                                     </p>
                                 </div>
                             </div>
                             <div class="px-8 pb-8 pt-2 flex items-center justify-between">
-                                <a href="#"
-                                    class="text-amber-500 hover:text-amber-600 text-base font-bold transition">
+                                <button type="button"
+                                    onclick="openNewsModal(
+                                '{{ addslashes($mainBerita->judul) }}',
+                                '{{ asset($mainBerita->img) }}',
+                                '{{ addslashes($mainBerita->deskripsi) }}'
+                            )"
+                                    class="text-amber-500 hover:text-amber-600 text-base font-bold transition cursor-pointer">
                                     Baca selengkapnya
-                                </a>
+                                </button>
                                 <span class="text-gray-400 font-bold tracking-widest text-lg">•••</span>
                             </div>
                         </div>
@@ -230,16 +235,21 @@
                                         <h3 class="text-base font-extrabold text-black uppercase mb-2 line-clamp-1">
                                             {{ $item->judul }}
                                         </h3>
-                                        <p class="text-gray-500 text-lg leading-relaxed line-clamp-3">
+                                        <p class="text-gray-500 text-sm leading-relaxed line-clamp-3">
                                             {{ $item->deskripsi }}
                                         </p>
                                     </div>
                                 </div>
                                 <div class="px-5 pb-5 pt-1 flex items-center justify-between">
-                                    <a href="#"
-                                        class="text-amber-500 hover:text-amber-600 text-xs font-semibold transition">
+                                    <button type="button"
+                                        onclick="openNewsModal(
+                                    '{{ addslashes($item->judul) }}',
+                                    '{{ asset($item->img) }}',
+                                    '{{ addslashes($item->deskripsi) }}'
+                                )"
+                                        class="text-amber-500 hover:text-amber-600 text-xs font-semibold transition cursor-pointer">
                                         Baca selengkapnya
-                                    </a>
+                                    </button>
                                     <span class="text-gray-400 font-bold tracking-widest text-sm">•••</span>
                                 </div>
                             </div>
@@ -254,6 +264,33 @@
             @endif
         </div>
     </section>
+
+    <!-- MODAL POP-UP BACA SELENGKAPNYA (Taruh di bawah section atau sebelum footer) -->
+    <div id="newsModal"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 md:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+
+            <!-- Konten Modal: Gambar -->
+            <div class="w-full h-64 md:h-80 rounded-2xl overflow-hidden mb-6 shadow-md">
+                <img id="modalImage" src="" alt="Detail Berita" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Konten Modal: Judul -->
+            <h3 id="modalTitle" class="text-2xl md:text-3xl font-black text-black uppercase mb-4"></h3>
+
+            <!-- Konten Modal: Deskripsi Lengkap -->
+            <p id="modalDesc" class="text-gray-600 text-base md:text-lg leading-relaxed whitespace-pre-line"></p>
+
+            <!-- Tombol Tutup Bawah -->
+            <div class="mt-8 text-right">
+                <button onclick="closeNewsModal()"
+                    class="bg-black text-white text-xs font-bold tracking-widest uppercase px-6 py-3 rounded-xl hover:bg-gray-800 transition cursor-pointer">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
 
     <!-- GALERI KAMI SECTION -->
     <section id="galeri" class="w-full bg-white py-24 px-6 md:px-16">
@@ -336,6 +373,28 @@
                 navbar.classList.add('w-full', 'px-8', 'md:px-16', 'py-8', 'justify-start', 'gap-8');
             }
         });
+    </script>
+
+    <!-- JAVASCRIPT MODAL -->
+    <script>
+        function openNewsModal(title, image, desc) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalImage').src = image;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('newsModal').classList.remove('hidden');
+        }
+
+        function closeNewsModal() {
+            document.getElementById('newsModal').classList.add('hidden');
+        }
+
+        // Tutup modal jika user mengklik area luar kotak putihnya
+        window.onclick = function(event) {
+            const modal = document.getElementById('newsModal');
+            if (event.target === modal) {
+                closeNewsModal();
+            }
+        }
     </script>
 
     @include('layouts.app')
