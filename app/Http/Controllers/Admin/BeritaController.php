@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Berita;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class BeritaController extends Controller
 {
@@ -38,7 +37,13 @@ class BeritaController extends Controller
             Berita::where('is_featured', 1)->update(['is_featured' => 0]);
         }
 
-        $imagePath = $request->file('img')->store('berita', 'public');
+        $imagePath = null;
+        if ($request->hasFile('img')) {
+            $file = $request->file('img');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('img/berita'), $filename);
+            $imagePath = 'img/berita/' . $filename;
+        }
 
         Berita::create([
             'judul' => $request->judul,
@@ -59,52 +64,55 @@ class BeritaController extends Controller
     }
 
     // Memperbarui berita di database
-   // Memperbarui berita di database
-public function update(Request $request, $id)
-{
-    $request->validate([
-        'judul' => 'required|string|max:255',
-        'deskripsi' => 'required',
-        'img' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:5120',
-        'is_featured' => 'nullable|boolean',
-        'urutan' => 'nullable|integer|min:1|max:4',
-    ]);
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'judul' => 'required|string|max:255',
+            'deskripsi' => 'required',
+            'img' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:5120',
+            'is_featured' => 'nullable|boolean',
+            'urutan' => 'nullable|integer|min:1|max:4',
+        ]);
 
-    $berita = Berita::findOrFail($id);
+        $berita = Berita::findOrFail($id);
 
-    // Jika berita ini diset sebagai featured, reset berita featured lainnya
-    if ($request->has('is_featured') && $request->is_featured == 1) {
-        Berita::where('id', '!=', $id)->where('is_featured', 1)->update(['is_featured' => 0]);
-    }
-
-    $data = [
-        'judul' => $request->judul,
-        'deskripsi' => $request->deskripsi,
-        'is_featured' => $request->has('is_featured') ? 1 : 0,
-        'urutan' => $request->has('is_featured') ? null : $request->urutan, // Jika jadi hot news, urutan kosongkan
-    ];
-
-    // Jika ada upload gambar baru
-    if ($request->hasFile('img')) {
-        if ($berita->img && Storage::disk('public')->exists($berita->img)) {
-            Storage::disk('public')->delete($berita->img);
+        // Jika berita ini diset sebagai featured, reset berita featured lainnya
+        if ($request->has('is_featured') && $request->is_featured == 1) {
+            Berita::where('id', '!=', $id)->where('is_featured', 1)->update(['is_featured' => 0]);
         }
-        $data['img'] = $request->file('img')->store('berita', 'public');
+
+        $data = [
+            'judul' => $request->judul,
+            'deskripsi' => $request->deskripsi,
+            'is_featured' => $request->has('is_featured') ? 1 : 0,
+            'urutan' => $request->has('is_featured') ? null : $request->urutan, // Jika jadi hot news, urutan kosongkan
+        ];
+
+        // Jika ada upload gambar baru
+        if ($request->hasFile('img')) {
+            if ($berita->img && file_exists(public_path($berita->img))) {
+                unlink(public_path($berita->img));
+            }
+            
+            $file = $request->file('img');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('img/berita'), $filename);
+            $data['img'] = 'img/berita/' . $filename;
+        }
+
+        // Eksekusi update ke database
+        $berita->update($data);
+
+        return redirect()->route('admin.berita.index')->with('success', 'Berita berhasil diperbarui!');
     }
-
-    // Eksekusi update ke database
-    $berita->update($data);
-
-    return redirect()->route('admin.berita.index')->with('success', 'Berita berhasil diperbarui!');
-}
 
     // Menghapus berita
     public function destroy($id)
     {
         $berita = Berita::findOrFail($id);
 
-        if ($berita->img && Storage::disk('public')->exists($berita->img)) {
-            Storage::disk('public')->delete($berita->img);
+        if ($berita->img && file_exists(public_path($berita->img))) {
+            unlink(public_path($berita->img));
         }
 
         $berita->delete();

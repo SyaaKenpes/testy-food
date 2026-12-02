@@ -16,6 +16,7 @@ class Kontak extends Model
         'subject',
         'nama',
         'email',
-        'pesan'
+        'pesan',
+        'is_read'
     ];
 }

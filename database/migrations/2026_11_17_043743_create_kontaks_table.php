@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('subject');
             $table->string('email');
             $table->text('pesan');
+            $table->boolean('is_read')->default(0);
             $table->timestamps();
         });
     }

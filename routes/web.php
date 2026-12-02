@@ -10,6 +10,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\TentangController as AdminTentangController;
 use App\Http\Controllers\Admin\BeritaController as AdminBeritaController; 
 use App\Http\Controllers\Admin\GaleriController as AdminGaleriController;
+use App\Http\Controllers\Admin\KontakController as AdminKontakiController;
 
 
 // ==========================================
@@ -48,5 +49,8 @@ Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function ()
     
     // 3: Galeri
     Route::resource('galeri', AdminGaleriController::class); 
+
+    // 4: Kontak
+    Route::resource('kontak', AdminKontakiController::class)->only(['index', 'destroy']);
 
 });
