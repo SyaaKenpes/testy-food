@@ -5,9 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tasty Food - Berita Kami</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome untuk ikon sosial media -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
@@ -16,8 +14,6 @@
     <!-- 1. HERO BANNER ATAS -->
     <div class="relative w-full h-[450px] bg-cover bg-center flex flex-col justify-between p-6 md:px-16"
         style="background-image: url('{{ asset('img/contoh.jpeg') }}'); background-color: rgba(0,0,0,0.6); background-blend-mode: overlay;">
-
-        <!-- Panggil Navbar Terpisah -->
         @include('layouts.navbar')
 
         <!-- Judul Banner -->
@@ -69,7 +65,7 @@
         </div>
     </section>
 
-    <!-- 3. BERITA LAINNYA (GRID SECTION) -->
+    <!-- 3. BERITA LAINNYA (GRID SECTION - 8 CARD) -->
     <section class="w-full bg-gray-100 py-24">
         <div class="max-w-7xl mx-auto px-6 md:px-12">
             <h2 class="text-3xl md:text-4xl font-black text-black uppercase tracking-wide mb-12">
@@ -78,8 +74,8 @@
 
             <!-- Grid Card Berita Lainnya -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                @if (isset($beritas) && count($beritas) > 1)
-                    @foreach ($beritas->skip(1)->take(8) as $item)
+                @if (isset($beritaPendukung) && count($beritaPendukung) > 0)
+                    @foreach ($beritaPendukung as $item)
                         <div
                             class="bg-white rounded-2xl shadow-[0_4px_20px_rgb(0,0,0,0.05)] overflow-hidden flex flex-col justify-between border border-gray-100 transition-transform duration-300 hover:scale-105">
                             <div>
@@ -169,7 +165,6 @@
 
     <!-- 6. FOOTER -->
     @include('layouts.app')
-
 </body>
 
 </html>
