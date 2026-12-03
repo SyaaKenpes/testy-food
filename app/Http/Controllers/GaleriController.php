@@ -14,14 +14,15 @@ class GaleriController extends Controller
     public function index()
     {
         // Mengambil 12 galeri terbaru untuk format grid 4x3
-        $galeris = Galeri::latest()->take(12)->get();
+        $galeris = Galeri::orderBy('urutan', 'asc')
+                    ->get();
         
         return view('galeri', compact('galeris'));
     }
 
     /**
      * Show the form for creating a new resource.
-     */
+     */ 
     public function create()
     {
         //

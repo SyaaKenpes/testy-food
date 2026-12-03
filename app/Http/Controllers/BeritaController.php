@@ -15,7 +15,7 @@ class BeritaController extends Controller
         // Mengambil 1 berita utama (hot news) yang ditandai is_featured = 1
         $mainBerita = Berita::where('is_featured', 1)->first();
 
-        // Mengambil berita pendukung berurutan
+        // Mengurutkan berita pendukung
         $beritaPendukung = Berita::where('is_featured', 0)
                             ->orderBy('urutan', 'asc')
                             ->take(8)
@@ -43,9 +43,16 @@ class BeritaController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Berita $berita)
+    public function show($id)
     {
-        //
+        $berita = Berita::findOrFail($id);
+
+        $beritaLainnya = Berita::where('id', '!=', $id)
+            ->latest()
+            ->take(4)
+            ->get();
+    
+        return view('berita-detail', compact('berita', 'beritaLainnya'));
     }
 
     /**

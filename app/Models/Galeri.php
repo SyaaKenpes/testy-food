@@ -13,6 +13,7 @@ class Galeri extends Model
 
     protected $fillable = [
         'judul',
-        'img'
+        'img',
+        'urutan'
     ];
 }

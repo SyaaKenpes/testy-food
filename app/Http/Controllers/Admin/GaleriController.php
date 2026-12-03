@@ -8,10 +8,10 @@ use Illuminate\Http\Request;
 
 class GaleriController extends Controller
 {
-    // Menampilkan daftar galeri di panel admin
+    // Menampilkan daftar galeri di panel admin (diurutkan berdasarkan urutan)
     public function index()
     {
-        $galeris = Galeri::latest()->get();
+        $galeris = Galeri::orderBy('urutan', 'asc')->get();
         return view('admin.galeri.index', compact('galeris'));
     }
 
@@ -27,7 +27,16 @@ class GaleriController extends Controller
         $request->validate([
             'judul' => 'required|string|max:255',
             'img' => 'required|image|mimes:jpeg,png,jpg,gif|max:5120',
+            'urutan' => 'nullable|integer|min:1',
         ]);
+
+        // Jika user tidak mengisi urutan secara manual, otomatis taruh di urutan paling akhir (max + 1)
+        if ($request->filled('urutan')) {
+            $urutan = $request->urutan;
+        } else {
+            $maxUrutan = Galeri::max('urutan');
+            $urutan = $maxUrutan ? $maxUrutan + 1 : 1;
+        }
 
         $imagePath = null;
         if ($request->hasFile('img')) {
@@ -40,6 +49,7 @@ class GaleriController extends Controller
         Galeri::create([
             'judul' => $request->judul,
             'img' => $imagePath,
+            'urutan' => $urutan,
         ]);
 
         return redirect()->route('admin.galeri.index')->with('success', 'Galeri berhasil ditambahkan!');
@@ -58,6 +68,7 @@ class GaleriController extends Controller
         $request->validate([
             'judul' => 'required|string|max:255',
             'img' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:5120',
+            'urutan' => 'nullable|integer|min:1',
         ]);
 
         $galeri = Galeri::findOrFail($id);
@@ -66,9 +77,13 @@ class GaleriController extends Controller
             'judul' => $request->judul,
         ];
 
+        // Update urutan jika diisi
+        if ($request->filled('urutan')) {
+            $data['urutan'] = $request->urutan;
+        }
+
         // Jika ada upload gambar baru
         if ($request->hasFile('img')) {
-            // Hapus file gambar lama dari folder public jika ada
             if ($galeri->img && file_exists(public_path($galeri->img))) {
                 unlink(public_path($galeri->img));
             }
@@ -89,7 +104,7 @@ class GaleriController extends Controller
     {
         $galeri = Galeri::findOrFail($id);
 
-        // Hapus file fisik gambar dari folder public
+
         if ($galeri->img && file_exists(public_path($galeri->img))) {
             unlink(public_path($galeri->img));
         }

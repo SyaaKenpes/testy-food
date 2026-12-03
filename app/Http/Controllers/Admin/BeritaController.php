@@ -29,12 +29,23 @@ class BeritaController extends Controller
             'deskripsi' => 'required',
             'img' => 'required|image|mimes:jpeg,png,jpg,gif|max:5120',
             'is_featured' => 'nullable|boolean',
-            'urutan' => 'nullable|integer|min:1|max:4',
+            'urutan' => 'nullable|integer|min:1',
         ]);
 
-        // Jika berita ini diset sebagai featured (utama), pastikan berita featured sebelumnya di-reset jadi 0
-        if ($request->has('is_featured') && $request->is_featured == 1) {
+        $isFeatured = $request->has('is_featured') ? 1 : 0;
+
+        // Jika berita ini diset sebagai featured (utama), reset berita featured sebelumnya jadi 0
+        if ($isFeatured == 1) {
             Berita::where('is_featured', 1)->update(['is_featured' => 0]);
+            $urutan = null;
+        } else { 
+            // otomatis tentukan urutan paling akhir (max + 1)
+            if ($request->filled('urutan')) {
+                $urutan = $request->urutan;
+            } else {
+                $maxUrutan = Berita::where('is_featured', 0)->max('urutan');
+                $urutan = $maxUrutan ? $maxUrutan + 1 : 1;
+            }
         }
 
         $imagePath = null;
@@ -49,8 +60,8 @@ class BeritaController extends Controller
             'judul' => $request->judul,
             'deskripsi' => $request->deskripsi,
             'img' => $imagePath,
-            'is_featured' => $request->has('is_featured') ? 1 : 0,
-            'urutan' => $request->urutan,
+            'is_featured' => $isFeatured,
+            'urutan' => $urutan,
         ]);
 
         return redirect()->route('admin.berita.index')->with('success', 'Berita berhasil ditambahkan!');

@@ -194,8 +194,8 @@
                             class="lg:col-span-6 bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] overflow-hidden flex flex-col justify-between border border-gray-100 transition-transform duration-300 hover:scale-105">
                             <div>
                                 <div class="h-80 w-full overflow-hidden ">
-                                    <img src="{{ asset($mainBerita->img) }}"
-                                        alt="{{ $mainBerita->judul }}" class="w-full h-full object-cover">
+                                    <img src="{{ asset($mainBerita->img) }}" alt="{{ $mainBerita->judul }}"
+                                        class="w-full h-full object-cover">
                                 </div>
                                 <div class="p-8">
                                     <h3 class="text-2xl md:text-3xl font-extrabold text-black uppercase mb-4">
@@ -207,15 +207,10 @@
                                 </div>
                             </div>
                             <div class="px-8 pb-8 pt-2 flex items-center justify-between">
-                                <button type="button"
-                                    onclick="openNewsModal(
-                                '{{ addslashes($mainBerita->judul) }}',
-                                '{{ asset($mainBerita->img) }}',
-                                '{{ addslashes($mainBerita->deskripsi) }}'
-                            )"
-                                    class="text-amber-500 hover:text-amber-600 text-base font-bold transition cursor-pointer">
-                                    Baca selengkapnya
-                                </button>
+                                <a href="{{ route('berita.show', $mainBerita->id) }}"
+                                    class="text-amber-500 hover:text-amber-600 text-base font-bold transition">
+                                    Baca selengkapnya →
+                                </a>
                                 <span class="text-gray-400 font-bold tracking-widest text-lg">•••</span>
                             </div>
                         </div>
@@ -241,15 +236,10 @@
                                     </div>
                                 </div>
                                 <div class="px-5 pb-5 pt-1 flex items-center justify-between">
-                                    <button type="button"
-                                        onclick="openNewsModal(
-                                    '{{ addslashes($item->judul) }}',
-                                    '{{ asset($item->img) }}',
-                                    '{{ addslashes($item->deskripsi) }}'
-                                )"
-                                        class="text-amber-500 hover:text-amber-600 text-xs font-semibold transition cursor-pointer">
-                                        Baca selengkapnya
-                                    </button>
+                                    <a href="{{ route('berita.show', $item->id) }}"
+                                        class="text-amber-500 hover:text-amber-600 text-xs font-semibold transition">
+                                        Baca selengkapnya →
+                                    </a>
                                     <span class="text-gray-400 font-bold tracking-widest text-sm">•••</span>
                                 </div>
                             </div>
@@ -294,40 +284,42 @@
 
     <!-- GALERI KAMI SECTION -->
     <section id="galeri" class="w-full bg-white py-24 px-6 md:px-16">
-    <div class="max-w-7xl mx-auto text-center">
+        <div class="max-w-7xl mx-auto text-center">
 
-        <!-- Judul Galeri -->
-        <h2 class="text-4xl md:text-5xl font-black text-black uppercase tracking-wide mb-16">
-            GALERI KAMI
-        </h2>
+            <!-- Judul Galeri -->
+            <h2 class="text-4xl md:text-5xl font-black text-black uppercase tracking-wide mb-16">
+                GALERI KAMI
+            </h2>
 
-        <!-- Grid Foto Galeri (Dinamis, Maksimal 8 Item) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-            @php
-                $homeGaleris = \App\Models\Galeri::latest()->take(8)->get();
-            @endphp
+            <!-- Grid Foto Galeri (Dinamis, Maksimal 8 Item) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                @php
+                    $homeGaleris = \App\Models\Galeri::orderBy('urutan', 'asc')->take(8)->get();
+                @endphp
 
-            @forelse ($homeGaleris as $item)
-                <div class="w-full h-80 rounded-3xl overflow-hidden shadow-lg border border-gray-100 transition-transform duration-300 hover:scale-105">
-                    <img src="{{ asset($item->img) }}" alt="{{ $item->judul }}" class="w-full h-full object-cover">
-                </div>
-            @empty
-                <div class="col-span-full text-center py-8 text-gray-400 italic">
-                    Belum ada foto galeri yang tersedia.
-                </div>
-            @endforelse
+                @forelse ($homeGaleris as $item)
+                    <div
+                        class="w-full h-80 rounded-3xl overflow-hidden shadow-lg border border-gray-100 transition-transform duration-300 hover:scale-105">
+                        <img src="{{ asset($item->img) }}" alt="{{ $item->judul }}"
+                            class="w-full h-full object-cover">
+                    </div>
+                @empty
+                    <div class="col-span-full text-center py-8 text-gray-400 italic">
+                        Belum ada foto galeri yang tersedia.
+                    </div>
+                @endforelse
+            </div>
+
+            <!-- Tombol Lihat Lebih Banyak -->
+            <div class="inline-block transition-transform duration-300 hover:scale-105">
+                <a href="{{ route('galeri') }}"
+                    class="bg-black text-white font-bold uppercase tracking-widest px-12 py-4 rounded-xl text-sm shadow-xl hover:bg-gray-800 transition duration-300">
+                    LIHAT LEBIH BANYAK
+                </a>
+            </div>
+
         </div>
-
-        <!-- Tombol Lihat Lebih Banyak -->
-        <div class="inline-block transition-transform duration-300 hover:scale-105">
-            <a href="{{ route('galeri') }}"
-                class="bg-black text-white font-bold uppercase tracking-widest px-12 py-4 rounded-xl text-sm shadow-xl hover:bg-gray-800 transition duration-300">
-                LIHAT LEBIH BANYAK
-            </a>
-        </div>
-
-    </div>
-</section>
+    </section>
 
 
     <script>
@@ -347,28 +339,6 @@
                 navbar.classList.add('w-full', 'px-8', 'md:px-16', 'py-8', 'justify-start', 'gap-8');
             }
         });
-    </script>
-
-    <!-- JAVASCRIPT MODAL -->
-    <script>
-        function openNewsModal(title, image, desc) {
-            document.getElementById('modalTitle').innerText = title;
-            document.getElementById('modalImage').src = image;
-            document.getElementById('modalDesc').innerText = desc;
-            document.getElementById('newsModal').classList.remove('hidden');
-        }
-
-        function closeNewsModal() {
-            document.getElementById('newsModal').classList.add('hidden');
-        }
-
-        // Tutup modal jika user mengklik area luar kotak putihnya
-        window.onclick = function(event) {
-            const modal = document.getElementById('newsModal');
-            if (event.target === modal) {
-                closeNewsModal();
-            }
-        }
     </script>
 
     @include('layouts.app')
