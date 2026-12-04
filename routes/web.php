@@ -7,10 +7,12 @@ use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\GaleriController;
 use App\Http\Controllers\KontakController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CardMakananController;
 use App\Http\Controllers\Admin\TentangController as AdminTentangController;
 use App\Http\Controllers\Admin\BeritaController as AdminBeritaController; 
 use App\Http\Controllers\Admin\GaleriController as AdminGaleriController;
 use App\Http\Controllers\Admin\KontakController as AdminKontakiController;
+use App\Http\Controllers\Admin\CardMakananController as AdminCardMakananController;
 
 
 // ==========================================
@@ -55,5 +57,8 @@ Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function ()
 
     // 4: Kontak
     Route::resource('kontak', AdminKontakiController::class)->only(['index', 'destroy']);
+
+    // 5: Kelola menu
+    Route::resource('card-makanan', AdminCardMakananController::class);
 
 });

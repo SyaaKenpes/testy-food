@@ -20,6 +20,45 @@ class TastyFoodSeeder extends Seeder
             'updated_at' => now(),
         ]);
 
+        DB::table('card_makanans')->insert([
+            [
+                'judul' => 'LOREM IPSUM',
+                'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ornare, augue eu rutrum commodo.',
+                'img' => 'img/tentang1.png',
+                'is_active' => true,
+                'urutan' => 1,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'judul' => 'LOREM IPSUM',
+                'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ornare, augue eu rutrum commodo.',
+                'img' => 'img/tentang2.png',
+                'is_active' => true,
+                'urutan' => 2,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'judul' => 'LOREM IPSUM',
+                'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ornare, augue eu rutrum commodo.',
+                'img' => 'img/tentang3.png',
+                'is_active' => true,
+                'urutan' => 3,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'judul' => 'LOREM IPSUM',
+                'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ornare, augue eu rutrum commodo.',
+                'img' => 'img/tentang4.png',
+                'is_active' => true,
+                'urutan' => 4,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+        ]);
+
         // 2. Data Galeri (10 Dummy Data)
         DB::table('galeris')->insert([
             [

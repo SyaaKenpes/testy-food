@@ -92,7 +92,7 @@
             <h2 class="text-4xl md:text-5xl font-extrabold text-black uppercase tracking-wide">
                 TENTANG KAMI
             </h2>
-            <p class="text-gray-600 text-base md:text-lg md:text-base leading-relaxed">
+            <p class="text-gray-600 text-base md:text-lg leading-relaxed">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ornare, augue eu rutrum commodo, dui
                 diam convallis arcu, eget consectetur ex sem eget lacus. Nullam vitae dignissim neque, vel luctus ex.
                 Fusce sit amet viverra ante.
@@ -107,65 +107,29 @@
 
             <div class="max-w-7xl mx-auto">
 
-                <!-- Grid 4 Card Makanan -->
+                <!-- Grid Card Makanan Dinamis dari Database -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-12">
 
-                    <!-- Card 1 -->
-                    <div
-                        class="relative bg-white rounded-2xl p-16 pt-26 shadow-xl flex flex-col items-center text-center mt-10 transition-transform duration-300 hover:scale-105">
-                        <!-- Gambar Bulat di Atas Card -->
-                        <div class="absolute -top-20 w-36 h-36 drop-shadow-xl">
-                            <img src="{{ asset('img/tentang1.png') }}" alt="Food 1"
-                                class="w-full h-full object-contain">
+                    @forelse ($cardMakanans as $item)
+                        <!-- Card Dinamis -->
+                        <div
+                            class="relative bg-white rounded-2xl justify-between p-6 pt-16 shadow-xl flex flex-col items-center text-center mt-10 transition-transform duration-300 hover:scale-105">
+                            <!-- Gambar Bulat di Atas Card -->
+                            <div class="absolute -top-20 w-36 h-36 drop-shadow-xl">
+                                <img src="{{ asset($item->img) }}" alt="{{ $item->judul }}"
+                                    class="w-full h-full object-contain">
+                            </div>
+                            <h3 class="text-xl font-extrabold text-black uppercase mb-2">{{ $item->judul }}</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">
+                                {{ $item->deskripsi }}
+                            </p>
                         </div>
-                        <h3 class="text-xl font-extrabold text-black uppercase mb-2">LOREM IPSUM</h3>
-                        <p class="text-gray-500 text-xm leading-relaxed">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ornare, augue eu rutrum
-                            commodo.
-                        </p>
-                    </div>
-
-                    <!-- Card 2 -->
-                    <div
-                        class="relative bg-white rounded-2xl p-6 pt-16 shadow-xl flex flex-col items-center text-center mt-10 transition-transform duration-300 hover:scale-105">
-                        <div class="absolute -top-20 w-36 h-36 drop-shadow-xl">
-                            <img src="{{ asset('img/tentang2.png') }}" alt="Food 2"
-                                class="w-full h-full object-contain">
+                    @empty
+                        <!-- Fallback jika data belum diinput atau belum ada yang aktif -->
+                        <div class="col-span-4 text-center text-white py-10">
+                            <p>Belum ada menu kartu makanan yang ditampilkan.</p>
                         </div>
-                        <h3 class="text-xl font-extrabold text-black uppercase mb-2">LOREM IPSUM</h3>
-                        <p class="text-gray-500 text-xm leading-relaxed">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ornare, augue eu rutrum
-                            commodo.
-                        </p>
-                    </div>
-
-                    <!-- Card 3 -->
-                    <div
-                        class="relative bg-white rounded-2xl p-6 pt-16 shadow-xl flex flex-col items-center text-center mt-10 transition-transform duration-300 hover:scale-105">
-                        <div class="absolute -top-20 w-36 h-36 drop-shadow-xl">
-                            <img src="{{ asset('img/tentang3.png') }}" alt="Food 3"
-                                class="w-full h-full object-contain">
-                        </div>
-                        <h3 class="text-xl font-extrabold text-black uppercase mb-2">LOREM IPSUM</h3>
-                        <p class="text-gray-500 text-xm leading-relaxed">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ornare, augue eu rutrum
-                            commodo.
-                        </p>
-                    </div>
-
-                    <!-- Card 4 -->
-                    <div
-                        class="relative bg-white rounded-2xl p-6 pt-16 shadow-xl flex flex-col items-center text-center mt-10 transition-transform duration-300 hover:scale-105">
-                        <div class="absolute -top-20 w-36 h-36 drop-shadow-xl">
-                            <img src="{{ asset('img/tentang4.png') }}" alt="Food 4"
-                                class="w-full h-full object-contain">
-                        </div>
-                        <h3 class="text-xl font-extrabold text-black uppercase mb-2">LOREM IPSUM</h3>
-                        <p class="text-gray-500 text-xm leading-relaxed">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ornare, augue eu rutrum
-                            commodo.
-                        </p>
-                    </div>
+                    @endforelse
 
                 </div>
 

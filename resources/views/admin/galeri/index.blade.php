@@ -37,7 +37,7 @@
                             <td class="py-4 px-4 font-semibold text-gray-900">{{ $galeri->judul }}</td>
                             <td class="py-4 px-4 text-center space-x-3">
                                 <a href="{{ route('admin.galeri.edit', $galeri->id) }}"
-                                    class="text-amber-600 hover:text-amber-800 font-semibold">Edit</a>
+                                    class="text-amber-500 hover:text-amber-600 font-medium hover:text-amber-800 font-semibold">Edit</a>
                                 <form action="{{ route('admin.galeri.destroy', $galeri->id) }}" method="POST"
                                     class="inline-block"
                                     onsubmit="return confirm('Yakin ingin menghapus foto galeri ini?')">

@@ -29,21 +29,27 @@
                         <i class="fa-solid fa-circle-info w-5"></i> Tentang
                     </a>
 
-                    <!-- 2. Berita -->
+                    <!-- 2. Kelola Menu (4 Card Makanan) -->
+                    <a href="{{ route('admin.card-makanan.index') }}"
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 hover:bg-gray-800 {{ request()->routeIs('admin.card-makanan*') ? 'bg-amber-500 text-black font-bold' : 'text-gray-300' }}">
+                        <i class="fa-solid fa-utensils w-5"></i> Kelola Menu
+                    </a>
+
+                    <!-- 3. Berita -->
                     <a href="{{ route('admin.berita.index') }}"
                         class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 hover:bg-gray-800 {{ request()->routeIs('admin.berita*') ? 'bg-amber-500 text-black font-bold' : 'text-gray-300' }}">
                         <i class="fa-solid fa-newspaper w-5"></i> Berita
                     </a>
 
-                    <!-- 3. Galeri / Makanan -->
+                    <!-- 4. Galeri / Makanan -->
                     <a href="{{ route('admin.galeri.index') }}"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 hover:bg-gray-800 text-gray-300">
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 hover:bg-gray-800 {{ request()->routeIs('admin.galeri*') ? 'bg-amber-500 text-black font-bold' : 'text-gray-300' }}">
                         <i class="fa-solid fa-images w-5"></i> Galeri
                     </a>
 
-                    <!-- 4. Kontak (Dengan Badge Notifikasi Titik Merah) -->
+                    <!-- 5. Kontak -->
                     <a href="{{ route('admin.kontak.index') }}"
-                        class="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 hover:bg-gray-800 text-gray-300">
+                        class="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 hover:bg-gray-800 {{ request()->routeIs('admin.kontak*') ? 'bg-amber-500 text-black font-bold' : 'text-gray-300' }}">
                         <div class="flex items-center gap-3">
                             <i class="fa-solid fa-address-book w-5"></i> Kontak
                         </div>
@@ -88,6 +94,14 @@
                         class="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 text-green-700 text-sm shadow-sm flex items-center justify-between">
                         <span>{{ session('success') }}</span>
                         <i class="fa-solid fa-check-circle"></i>
+                    </div>
+                @endif
+
+                @if (session('error'))
+                    <div
+                        class="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm shadow-sm flex items-center justify-between">
+                        <span>{{ session('error') }}</span>
+                        <i class="fa-solid fa-triangle-exclamation"></i>
                     </div>
                 @endif
 

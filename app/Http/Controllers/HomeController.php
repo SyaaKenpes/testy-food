@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Profile;
 use App\Models\Berita;
 use App\Models\Galeri;
+use App\Models\CardMakanan;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -16,6 +17,12 @@ class HomeController extends Controller
         $makanans = Galeri::latest()->take(8)->get();
         $tentang = Profile::first();
 
+        // Mengambil maksimal 4 card makanan yang aktif untuk ditampilkan di section Tentang/Menu
+        $cardMakanans = CardMakanan::where('is_active', 1)
+                            ->orderBy('urutan', 'asc')
+                            ->take(4)
+                            ->get();
+
         // Mengambil 1 berita utama (hot news)
         $mainBerita = Berita::where('is_featured', 1)->first();
 
@@ -25,7 +32,7 @@ class HomeController extends Controller
                             ->take(4)
                             ->get();
 
-        return view('welcome', compact('makanans', 'mainBerita', 'beritaPendukung', 'tentang'));
+        return view('welcome', compact('makanans', 'mainBerita', 'beritaPendukung', 'tentang', 'cardMakanans'));
     }
 
     // Halaman Berita Publik

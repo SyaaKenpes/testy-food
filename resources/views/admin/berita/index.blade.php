@@ -47,7 +47,7 @@
                         {{ $berita->urutan ?? '-' }}
                     </td>
                     <td class="py-4 px-4 text-center space-x-2">
-                        <a href="{{ route('admin.berita.edit', $berita->id) }}" class="text-amber-600 hover:text-amber-800 font-semibold">Edit</a>
+                        <a href="{{ route('admin.berita.edit', $berita->id) }}" class="text-amber-500 hover:text-amber-600 font-medium hover:text-amber-800 font-semibold">Edit</a>
                         <form action="{{ route('admin.berita.destroy', $berita->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Yakin ingin menghapus berita ini?')">
                             @csrf
                             @method('DELETE')
