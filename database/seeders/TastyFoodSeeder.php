@@ -20,6 +20,7 @@ class TastyFoodSeeder extends Seeder
             'updated_at' => now(),
         ]);
 
+        // 2. Card Makanan
         DB::table('card_makanans')->insert([
             [
                 'judul' => 'LOREM IPSUM',
@@ -59,7 +60,7 @@ class TastyFoodSeeder extends Seeder
             ],
         ]);
 
-        // 2. Data Galeri (10 Dummy Data)
+        // 3. Data Galeri (10 Dummy Data)
         DB::table('galeris')->insert([
             [
                 'judul'      => 'Menu Spesial Salad Sehat', 
@@ -123,7 +124,7 @@ class TastyFoodSeeder extends Seeder
             ],
         ]);
 
-        // 3. Data Berita
+        // 4. Data Berita
         DB::table('beritas')->insert([
             [
                 'is_featured' => 1, // Berita Utama (Hot News) - Card Besar
@@ -172,7 +173,7 @@ class TastyFoodSeeder extends Seeder
             ],
         ]);
 
-        // 4. Data Profil / Tentang
+        // 5. Data Profil / Tentang
         DB::table('profiles')->insert([
             [
                 'judul'      => 'Lorem ipsum', 
@@ -183,7 +184,7 @@ class TastyFoodSeeder extends Seeder
             ],
         ]);
 
-        // 5. Data Pesan Kontak
+        // 6. Data Pesan Kontak
         DB::table('kontaks')->insert([
             [
                 'subject'    => 'ryo ganteng',

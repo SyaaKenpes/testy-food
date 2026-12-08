@@ -13,43 +13,43 @@
 
     <div class="flex h-screen overflow-hidden">
         <!-- SIDEBAR DI KIRI -->
-        <aside class="w-64 bg-black text-white flex flex-col justify-between hidden md:flex shadow-xl">
+        <aside class="w-64 bg-white text-gray-800 flex flex-col justify-between hidden md:flex border-r border-gray-200 shadow-sm">
             <div>
                 <!-- Logo / Judul Admin -->
-                <div class="px-6 py-6 border-b border-gray-800">
-                    <h2 class="text-xl font-black uppercase tracking-wider text-amber-500">Tasty Admin</h2>
-                    <p class="text-xs text-gray-400 mt-1">Panel Pengelola Website</p>
+                <div class="px-6 py-6 border-b border-gray-100">
+                    <h2 class="text-xl font-black uppercase tracking-wider text-gray-900">Tasty Food <span class="text-amber-500 text-lg">Admin</span></h2>
+                    <p class="text-xs text-gray-500 mt-1">Panel Pengelola Website</p>
                 </div>
 
-                <!-- Menu Navigasi Sesuai Urutan -->
+                <!-- Menu Navigasi -->
                 <nav class="px-4 py-6 space-y-2">
                     <!-- 1. Tentang -->
                     <a href="{{ route('admin.tentang.index') }}"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 hover:bg-gray-800 {{ request()->routeIs('admin.tentang*') ? 'bg-amber-500 text-black font-bold' : 'text-gray-300' }}">
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 {{ request()->routeIs('admin.tentang*') ? 'bg-amber-500 text-black font-bold shadow-sm' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
                         <i class="fa-solid fa-circle-info w-5"></i> Tentang
                     </a>
 
                     <!-- 2. Kelola Menu (4 Card Makanan) -->
                     <a href="{{ route('admin.card-makanan.index') }}"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 hover:bg-gray-800 {{ request()->routeIs('admin.card-makanan*') ? 'bg-amber-500 text-black font-bold' : 'text-gray-300' }}">
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 {{ request()->routeIs('admin.card-makanan*') ? 'bg-amber-500 text-black font-bold shadow-sm' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
                         <i class="fa-solid fa-utensils w-5"></i> Kelola Menu
                     </a>
 
                     <!-- 3. Berita -->
                     <a href="{{ route('admin.berita.index') }}"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 hover:bg-gray-800 {{ request()->routeIs('admin.berita*') ? 'bg-amber-500 text-black font-bold' : 'text-gray-300' }}">
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 {{ request()->routeIs('admin.berita*') ? 'bg-amber-500 text-black font-bold shadow-sm' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
                         <i class="fa-solid fa-newspaper w-5"></i> Berita
                     </a>
 
                     <!-- 4. Galeri / Makanan -->
                     <a href="{{ route('admin.galeri.index') }}"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 hover:bg-gray-800 {{ request()->routeIs('admin.galeri*') ? 'bg-amber-500 text-black font-bold' : 'text-gray-300' }}">
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 {{ request()->routeIs('admin.galeri*') ? 'bg-amber-500 text-black font-bold shadow-sm' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
                         <i class="fa-solid fa-images w-5"></i> Galeri
                     </a>
 
                     <!-- 5. Kontak -->
                     <a href="{{ route('admin.kontak.index') }}"
-                        class="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 hover:bg-gray-800 {{ request()->routeIs('admin.kontak*') ? 'bg-amber-500 text-black font-bold' : 'text-gray-300' }}">
+                        class="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 {{ request()->routeIs('admin.kontak*') ? 'bg-amber-500 text-black font-bold shadow-sm' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
                         <div class="flex items-center gap-3">
                             <i class="fa-solid fa-address-book w-5"></i> Kontak
                         </div>
@@ -64,7 +64,7 @@
             </div>
 
             <!-- Tombol Logout di Bawah Sidebar -->
-            <div class="p-4 border-t border-gray-800">
+            <div class="p-4 border-t border-gray-100">
                 <form action="{{ route('admin.logout') }}" method="POST">
                     @csrf
                     <button type="submit"
