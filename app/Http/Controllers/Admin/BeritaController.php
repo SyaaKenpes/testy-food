@@ -9,11 +9,23 @@ use Illuminate\Http\Request;
 class BeritaController extends Controller
 {
     // Menampilkan daftar semua berita di panel admin
-    public function index()
-    {
-        $beritas = Berita::orderBy('is_featured', 'desc')->orderBy('urutan', 'asc')->get();
-        return view('admin.berita.index', compact('beritas'));
-    }
+    public function index(Request $request)
+{
+    $search = trim((string) $request->input('search'));
+
+    $beritas = Berita::query()
+        ->when($search !== '', function ($query) use ($search) {
+            $query->where(function ($subQuery) use ($search) {
+                $subQuery->where('judul', 'like', '%' . $search . '%')
+                        ->orWhere('deskripsi', 'like', '%' . $search . '%');
+            });
+        })
+        ->orderBy('is_featured', 'desc')
+        ->orderBy('urutan', 'asc')
+        ->get();
+
+    return view('admin.berita.index', compact('beritas', 'search'));
+}
 
     // Menampilkan form tambah berita
     public function create()

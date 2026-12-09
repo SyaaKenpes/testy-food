@@ -9,11 +9,21 @@ use Illuminate\Http\Request;
 class GaleriController extends Controller
 {
     // Menampilkan daftar galeri di panel admin (diurutkan berdasarkan urutan)
-    public function index()
-    {
-        $galeris = Galeri::orderBy('urutan', 'asc')->get();
-        return view('admin.galeri.index', compact('galeris'));
-    }
+    public function index(Request $request)
+{
+    $search = trim((string) $request->input('search'));
+
+    $galeris = Galeri::query()
+        ->when($search !== '', function ($query) use ($search) {
+            $query->where(function ($subQuery) use ($search) {
+                $subQuery->where('judul', 'like', '%' . $search . '%');
+            });
+        })
+        ->orderBy('urutan', 'asc')
+        ->get();
+
+    return view('admin.galeri.index', compact('galeris', 'search'));
+}
 
     // Menampilkan form tambah galeri
     public function create()

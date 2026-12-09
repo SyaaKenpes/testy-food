@@ -9,6 +9,27 @@
                 <h2 class="text-xl font-bold text-gray-900">Daftar Galeri Makanan</h2>
                 <p class="text-sm text-gray-500 mt-1">Kelola foto-foto galeri yang tampil di halaman Home dan Galeri.</p>
             </div>
+            <form action="{{ route('admin.galeri.index') }}" method="GET" class="flex items-center gap-2 w-full max-w-md">
+                <div class="relative flex-1">
+                    <span
+                        class="fa-solid fa-magnifying-glass text-gray-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></span>
+                    <input type="text" name="search" value="{{ $search ?? '' }}"
+                        placeholder="Cari judul galeri..."
+                        class="w-full pl-9 pr-3 py-2 text-sm text-gray-700 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition">
+                </div>
+
+                <button type="submit"
+                    class="bg-amber-500 hover:bg-amber-600 text-black font-semibold px-4 py-2 rounded-xl shadow-sm text-sm cursor-pointer shrink-0 transition transform hover:scale-105">
+                    Cari
+                </button>
+
+                @if (!empty($search))
+                    <a href="{{ route('admin.galeri.index') }}"
+                        class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium px-3.5 py-2 rounded-xl transition text-sm shrink-0">
+                        Reset
+                    </a>
+                @endif
+            </form>
             <a href="{{ route('admin.galeri.create') }}"
                 class="bg-amber-500 hover:bg-amber-600 text-black font-bold px-5 py-2.5 rounded-xl transition shadow-md flex items-center space-x-2">
                 <span>+ Tambah Galeri Baru</span>
