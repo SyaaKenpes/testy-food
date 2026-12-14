@@ -7,7 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Profile extends Model
 {
     protected $table = 'profiles';
-    protected $fillable = ['judul', 
+    protected $fillable = [
+    'judul', 
     'deskripsi', 
     'img',
     'visi_deskripsi',

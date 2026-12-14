@@ -72,8 +72,8 @@
                             </div>
                         </div>
                         <div class="px-5 pb-5 pt-1">
-                            <a href="{{ route('berita.show', $item->id) }}" class="text-amber-500 hover:text-amber-600 text-xs font-bold uppercase transition">
-                                Baca selengkapnya &rarr;
+                            <a href="{{ route('berita.show', ['id' => $item->id, 'slug' => \Illuminate\Support\Str::slug($item->judul)]) }}" class="text-amber-500 hover:text-amber-600 text-xs font-bold uppercase transition">
+                                Baca selengkapnya →
                             </a>
                         </div>
                     </div>

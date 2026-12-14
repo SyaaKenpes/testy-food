@@ -20,7 +20,6 @@ class HomeController extends Controller
         // Mengambil maksimal 4 card makanan yang aktif untuk ditampilkan di section Tentang/Menu
         $cardMakanans = CardMakanan::where('is_active', 1)
                             ->orderBy('urutan', 'asc')
-                            ->take(4)
                             ->get();
 
         // Mengambil 1 berita utama (hot news)

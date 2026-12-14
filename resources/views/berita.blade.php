@@ -47,7 +47,7 @@
                             {{ $mainBerita->deskripsi }}
                         </p>
                         <div class="pt-4">
-                            <a href="{{ route('berita.show', $mainBerita->id) }}"
+                            <a href="{{ route('berita.show', ['id' => $mainBerita->id, 'slug' => \Illuminate\Support\Str::slug($mainBerita->judul)]) }}"
                                 class="inline-block bg-black text-white text-xs md:text-sm font-bold tracking-widest uppercase px-10 py-4 shadow-md transition-transform duration-300 hover:scale-105">
                                 BACA SELENGKAPNYA
                             </a>
@@ -90,7 +90,7 @@
                                 </div>
                             </div>
                             <div class="px-6 pb-6 pt-1 flex items-center justify-between">
-                                <a href="{{ route('berita.show', $item->id) }}"
+                                <a href="{{ route('berita.show', ['id' => $item->id, 'slug' => \Illuminate\Support\Str::slug($item->judul)]) }}"
                                     class="text-amber-500 hover:text-amber-600 text-xs font-semibold transition">
                                     Baca selengkapnya →
                                 </a>

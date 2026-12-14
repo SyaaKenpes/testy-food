@@ -1,12 +1,12 @@
 <!-- NAVBAR UTAMA -->
 <nav class="w-full absolute top-0 left-0 z-50 px-8 md:px-16 py-6 flex items-center justify-between">
     <!-- Logo Sisi Kiri -->
-    <a href="{{ route('home') }}" class="text-black text-2xl md:text-3xl font-extrabold tracking-wider uppercase">
+    <a href="{{ route('home') }}" class="text-white text-2xl md:text-3xl font-extrabold tracking-wider uppercase">
         TASTY FOOD
     </a>
 
     <!-- Menu Navigasi Sisi Kanan -->
-    <ul class="flex items-center space-x-6 md:space-x-10 text-sm md:text-base font-bold tracking-widest uppercase text-black">
+    <ul class="text-white flex items-center space-x-6 md:space-x-10 text-sm md:text-base font-bold tracking-widest uppercase text-black">
         <li>
             <a href="{{ route('home') }}" class="hover:text-amber-400 transition {{ request()->routeIs('home') ? 'text-amber-400' : '' }}">
                 HOME

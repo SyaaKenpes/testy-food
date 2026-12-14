@@ -11,7 +11,6 @@ class TentangController extends Controller
     // Menampilkan halaman edit tentang kami
     public function index()
     {
-        // Mengambil data profil pertama
         $tentang = Profile::first();
         return view('admin.tentang', compact('tentang'));
     }
@@ -19,19 +18,23 @@ class TentangController extends Controller
     // Memperbarui data tentang kami (Tanpa Upload Gambar)
     public function update(Request $request, $id)
     {
-        $request->validate([
-            'judul' => 'nullable|string|max:255',
-            'deskripsi' => 'nullable|string',
+        $validated = $request->validate([
+            'judul' => 'required|string|max:255',
+            'deskripsi' => 'required|string',
+            'visi_deskripsi' => 'nullable|string',
+            'misi_deskripsi' => 'nullable|string',
         ]);
 
         $tentang = Profile::findOrFail($id);
 
-        // Hanya memperbarui data judul dan deskripsi
         $tentang->update([
-            'judul' => $request->judul,
-            'deskripsi' => $request->deskripsi,
+            'judul' => $validated['judul'],
+            'deskripsi' => $validated['deskripsi'],
+            'visi_deskripsi' => $validated['visi_deskripsi'] ?? null,
+            'misi_deskripsi' => $validated['misi_deskripsi'] ?? null,
         ]);
 
-        return redirect()->route('admin.tentang.index')->with('success', 'Halaman Tentang Kami berhasil diperbarui!');
+        return redirect()->route('admin.tentang.index')
+            ->with('success', 'Halaman Tentang Kami berhasil diperbarui!');
     }
 }

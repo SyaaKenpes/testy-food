@@ -58,6 +58,42 @@ class TastyFoodSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
+            [
+                'judul' => 'LOREM IPSUM',
+                'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ornare, augue eu rutrum commodo.',
+                'img' => 'img/tentang1.png',
+                'is_active' => true,
+                'urutan' => 5,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'judul' => 'LOREM IPSUM',
+                'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ornare, augue eu rutrum commodo.',
+                'img' => 'img/tentang1.png',
+                'is_active' => true,
+                'urutan' => 6,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'judul' => 'LOREM IPSUM',
+                'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ornare, augue eu rutrum commodo.',
+                'img' => 'img/tentang1.png',
+                'is_active' => true,
+                'urutan' => 7,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'judul' => 'LOREM IPSUM',
+                'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ornare, augue eu rutrum commodo.',
+                'img' => 'img/tentang1.png',
+                'is_active' => true,
+                'urutan' => 8,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
         ]);
 
         // 3. Data Galeri (10 Dummy Data)
@@ -130,7 +166,11 @@ class TastyFoodSeeder extends Seeder
                 'is_featured' => 1, // Berita Utama (Hot News) - Card Besar
                 'urutan'      => null,
                 'judul'       => 'APA SAJA MAKANAN KHAS NUSANTARA?',
-                'deskripsi'   => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ornare, augue eu rutrum commodo, dui diam convallis arcu, eget consectetur ex sem eget lacus.',
+                'deskripsi'   => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
                 'img'         => 'img/berita1.jpg',
                 'created_at'  => now(),
                 'updated_at'  => now(),
@@ -138,8 +178,13 @@ class TastyFoodSeeder extends Seeder
             [
                 'is_featured' => 0, // Berita Pendukung Urutan ke-1
                 'urutan'      => 1,
-                'judul'       => 'LOREM IPSUM 1',
-                'deskripsi'   => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent mauris.',
+                'judul'       => 'LOREM IPSUM 2',
+                'deskripsi'   => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                
+                
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
                 'img'         => 'img/berita2.jpg',
                 'created_at'  => now(),
                 'updated_at'  => now(),
@@ -147,8 +192,12 @@ class TastyFoodSeeder extends Seeder
             [
                 'is_featured' => 0, // Berita Pendukung Urutan ke-2
                 'urutan'      => 2,
-                'judul'       => 'LOREM IPSUM 2',
-                'deskripsi'   => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent mauris.',
+                'judul'       => 'LOREM IPSUM 3',
+                'deskripsi'   => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum..',
                 'img'         => 'img/berita3.jpg',
                 'created_at'  => now(),
                 'updated_at'  => now(),
@@ -156,8 +205,12 @@ class TastyFoodSeeder extends Seeder
             [
                 'is_featured' => 0, // Berita Pendukung Urutan ke-3
                 'urutan'      => 3,
-                'judul'       => 'LOREM IPSUM 3',
-                'deskripsi'   => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent mauris.',
+                'judul'       => 'LOREM IPSUM 4',
+                'deskripsi'   => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
                 'img'         => 'img/berita4.jpg',
                 'created_at'  => now(),
                 'updated_at'  => now(),
@@ -165,8 +218,12 @@ class TastyFoodSeeder extends Seeder
             [
                 'is_featured' => 0, // Berita Pendukung Urutan ke-4
                 'urutan'      => 4,
-                'judul'       => 'LOREM IPSUM 4',
-                'deskripsi'   => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent mauris.',
+                'judul'       => 'LOREM IPSUM 5',
+                'deskripsi'   => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
                 'img'         => 'img/berita5.jpg',
                 'created_at'  => now(),
                 'updated_at'  => now(),

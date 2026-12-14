@@ -22,7 +22,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/tentang', [TentangController::class, 'index'])->name('tentang');
 
 Route::get('/berita', [BeritaController::class, 'index'])->name('berita');
-Route::get('/berita/{id}', [BeritaController::class, 'show'])->name('berita.show');
+Route::get('/berita/{id}-{slug}', [BeritaController::class, 'show'])->name('berita.show');
 
 Route::get('/galeri', [GaleriController::class, 'index'])->name('galeri');
 Route::get('/kontak', [KontakController::class, 'kontak'])->name('kontak');

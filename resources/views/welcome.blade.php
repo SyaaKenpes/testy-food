@@ -7,6 +7,7 @@
     <title>Tasty Food - Home</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <!-- Google Fonts: Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,42 +102,102 @@
             <div class="w-12 h-1 bg-black mx-auto mt-4"></div>
         </div>
 
-        <!-- Bagian Bawah: Satu Bungkus dengan Background Gambar & 4 Card -->
+        <!-- Bagian Bawah: Satu Bungkus dengan Background Gambar & Slider Card (4 per Slide) -->
         <div class="relative w-full bg-cover bg-center py-28 px-6 md:px-12"
-            style="background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('{{ asset('img/contoh.jpeg') }}');">
+            style="background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('{{ asset('img/contoh.jpeg') }}');"
+            id="card-makanan-slider">
 
-            <div class="max-w-7xl mx-auto">
+            <div class="max-w-7xl mx-auto relative">
+                @if ($cardMakanans->count() > 0)
+                    @php
+                        $chunks = $cardMakanans->chunk(4);
+                        $totalPages = $chunks->count();
+                    @endphp
 
-                <!-- Grid Card Makanan Dinamis dari Database -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-12">
+                    <!-- Viewport Slider -->
+                    <div class="overflow-hidden pt-16 pb-4">
+                        <div id="card-makanan-track" class="flex transition-transform duration-500 ease-out"
+                            data-total-pages="{{ $totalPages }}" style="transform: translateX(0%);">
 
-                    @forelse ($cardMakanans as $item)
-                        <!-- Card Dinamis -->
-                        <div
-                            class="relative bg-white rounded-2xl justify-between p-6 pt-16 shadow-xl flex flex-col items-center text-center mt-10 transition-transform duration-300 hover:scale-105">
-                            <!-- Gambar Bulat di Atas Card -->
-                            <div class="absolute -top-20 w-36 h-36 drop-shadow-xl">
-                                <img src="{{ asset($item->img) }}" alt="{{ $item->judul }}"
-                                    class="w-full h-full object-contain">
-                            </div>
-                            <h3 class="text-xl font-extrabold text-black uppercase mb-2">{{ $item->judul }}</h3>
-                            <p class="text-gray-500 text-sm leading-relaxed">
-                                {{ $item->deskripsi }}
-                            </p>
+                            @foreach ($chunks as $chunk)
+                                <!-- Satu Slide = Maksimal 4 Card -->
+                                <div class="w-full shrink-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                                    @foreach ($chunk as $item)
+                                        <div
+                                            class="relative bg-white rounded-2xl justify-between p-6 pt-16 shadow-xl flex flex-col items-center text-center mt-10 transition-transform duration-300 hover:scale-105">
+                                            <!-- Gambar di Atas Card -->
+                                            <div class="absolute -top-20 w-36 h-36 drop-shadow-xl">
+                                                <img src="{{ asset($item->img) }}" alt="{{ $item->judul }}"
+                                                    class="w-full h-full object-contain">
+                                            </div>
+                                            <h3 class="text-xl font-extrabold text-black uppercase mb-2">
+                                                {{ $item->judul }}</h3>
+                                            <p class="text-gray-500 text-sm leading-relaxed">
+                                                {{ $item->deskripsi }}
+                                            </p>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @endforeach
+
                         </div>
-                    @empty
-                        <!-- Fallback jika data belum diinput atau belum ada yang aktif -->
-                        <div class="col-span-4 text-center text-white py-10">
-                            <p>Belum ada menu kartu makanan yang ditampilkan.</p>
-                        </div>
-                    @endforelse
+                    </div>
 
-                </div>
+                    <!-- Tombol Panah Kiri & Kanan -->
+                    <button type="button" id="prev-card-makanan" aria-label="Sebelumnya"
+                        class="w-11 h-11 rounded-full bg-white hover:bg-amber-400 text-black shadow-xl flex items-center justify-center transition transform hover:scale-105 cursor-pointer absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 md:-translate-x-5 z-20">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
 
+                    <button type="button" id="next-card-makanan" aria-label="Berikutnya"
+                        class="w-11 h-11 rounded-full bg-white hover:bg-amber-400 text-black shadow-xl flex items-center justify-center transition transform hover:scale-105 cursor-pointer absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 md:translate-x-5 z-20">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                @else
+                    <div class="text-center text-white py-10">
+                        <p>Belum ada menu kartu makanan yang ditampilkan.</p>
+                    </div>
+                @endif
             </div>
-
         </div>
 
+        <script>
+            (function() {
+                const track = document.getElementById('card-makanan-track');
+                const prevBtn = document.getElementById('prev-card-makanan');
+                const nextBtn = document.getElementById('next-card-makanan');
+
+                if (!track || !prevBtn || !nextBtn) return;
+
+                const totalPages = parseInt(track.dataset.totalPages || '1', 10);
+                let currentPage = 0;
+
+                function updateSlide() {
+                    track.style.transform = `translateX(-${currentPage * 100}%)`;
+                }
+
+                nextBtn.addEventListener('click', function() {
+                    if (totalPages <= 1) {
+                        // Efek geser balik mulus kalau baru ada 1 halaman (<= 4 data)
+                        track.style.transform = 'translateX(-12px)';
+                        setTimeout(() => updateSlide(), 180);
+                        return;
+                    }
+                    currentPage = (currentPage + 1) % totalPages;
+                    updateSlide();
+                });
+
+                prevBtn.addEventListener('click', function() {
+                    if (totalPages <= 1) {
+                        track.style.transform = 'translateX(12px)';
+                        setTimeout(() => updateSlide(), 180);
+                        return;
+                    }
+                    currentPage = (currentPage - 1 + totalPages) % totalPages;
+                    updateSlide();
+                });
+            })();
+        </script>
     </section>
 
 
@@ -171,7 +232,7 @@
                                 </div>
                             </div>
                             <div class="px-8 pb-8 pt-2 flex items-center justify-between">
-                                <a href="{{ route('berita.show', $mainBerita->id) }}"
+                                <a href="{{ route('berita.show', ['id' => $mainBerita->id, 'slug' => \Illuminate\Support\Str::slug($mainBerita->judul)]) }}"
                                     class="text-amber-500 hover:text-amber-600 text-base font-bold transition">
                                     Baca selengkapnya →
                                 </a>
@@ -200,7 +261,7 @@
                                     </div>
                                 </div>
                                 <div class="px-5 pb-5 pt-1 flex items-center justify-between">
-                                    <a href="{{ route('berita.show', $item->id) }}"
+                                    <a href="{{ route('berita.show', ['id' => $mainBerita->id, 'slug' => \Illuminate\Support\Str::slug($mainBerita->judul)]) }}"
                                         class="text-amber-500 hover:text-amber-600 text-xs font-semibold transition">
                                         Baca selengkapnya →
                                     </a>
@@ -292,12 +353,12 @@
         // Fungsi untuk mendeteksi posisi scroll halaman
         window.addEventListener('scroll', function() {
             if (window.scrollY > 100) {
-                // Jika halaman digulung ke bawah
-                navbar.classList.remove('w-full', 'px-8', 'md:px-16', 'py-8', 'justify-start', 'gap-8');
+                // Tetap menempel di atas (fixed) & rata kiri (justify-start) saat di-scroll
+                navbar.classList.remove('py-8', 'justify-between');
                 navbar.classList.add('fixed', 'top-0', 'left-0', 'w-full', 'bg-white/90', 'backdrop-blur-md',
-                    'px-8', 'md:px-16', 'py-5', 'justify-between', 'shadow-md');
+                    'px-8', 'md:px-16', 'py-5', 'justify-start', 'gap-8', 'shadow-md');
             } else {
-                // Jika posisi kembali ke paling atas (Home)
+                // Kembali ke posisi awal di bagian Home
                 navbar.classList.remove('fixed', 'top-0', 'left-0', 'bg-white/90', 'backdrop-blur-md', 'py-5',
                     'justify-between', 'shadow-md');
                 navbar.classList.add('w-full', 'px-8', 'md:px-16', 'py-8', 'justify-start', 'gap-8');

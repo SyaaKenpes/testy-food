@@ -43,7 +43,7 @@ class BeritaController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show($id)
+    public function show($id, $slug = null)
     {
         $berita = Berita::findOrFail($id);
 

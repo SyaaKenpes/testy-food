@@ -20,11 +20,11 @@
             </p>
             <!-- Ikon Sosial Media -->
             <div class="flex items-center space-x-4 pt-2">
-                <a href="#"
+                <a href="https://www.facebook.com/cyberlabsofficial/"
                     class="w-12 h-12 rounded-full bg-[#3b5998] flex items-center justify-center text-white text-xl transition-transform duration-300 hover:scale-110">
                     <i class="fab fa-facebook-f"></i>
                 </a>
-                <a href="#"
+                <a href="https://x.com/cyberlabs"
                     class="w-12 h-12 rounded-full bg-[#1da1f2] flex items-center justify-center text-white text-xl transition-transform duration-300 hover:scale-110">
                     <i class="fab fa-twitter"></i>
                 </a>
