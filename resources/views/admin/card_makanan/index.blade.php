@@ -93,7 +93,7 @@
                                 <div class="flex items-center justify-center gap-3">
                                     <!-- Tombol Edit -->
                                     <a href="{{ route('admin.card-makanan.edit', $item->id) }}"
-                                        class="text-amber-500 hover:text-amber-600 font-medium text-sm"
+                                        class="text-black hover:text-gray-600 font-semibold transition"
                                         title="Edit">
                                         Edit
                                     </a>

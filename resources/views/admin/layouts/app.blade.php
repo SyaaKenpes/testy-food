@@ -9,67 +9,76 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
-<body class="bg-gray-50 font-sans antialiased">
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
 
     <div class="flex h-screen overflow-hidden">
         <!-- SIDEBAR DI KIRI -->
-        <aside class="w-64 bg-white text-gray-800 flex flex-col justify-between hidden md:flex border-r border-gray-200 shadow-sm">
+        <aside class="w-64 shrink-0 bg-white text-gray-800 flex flex-col justify-between hidden md:flex border-r border-gray-200">
             <div>
                 <!-- Logo / Judul Admin -->
-                <div class="px-6 py-6 border-b border-gray-100">
-                    <h2 class="text-xl font-black uppercase tracking-wider text-gray-900">Tasty Food <span class="text-amber-500 text-lg">Admin</span></h2>
+                <div class="px-6 py-6 border-b border-gray-200">
+                    <h2 class="text-xl font-black uppercase tracking-wider text-black">
+                        Tasty Food <span class="text-amber-500 text-base font-extrabold">Admin</span>
+                    </h2>
                     <p class="text-xs text-gray-500 mt-1">Panel Pengelola Website</p>
                 </div>
 
                 <!-- Menu Navigasi -->
-                <nav class="px-4 py-6 space-y-2">
+                <nav class="p-4 space-y-1.5">
                     <!-- 1. Tentang -->
                     <a href="{{ route('admin.tentang.index') }}"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 {{ request()->routeIs('admin.tentang*') ? 'bg-amber-500 text-black font-bold shadow-sm' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
-                        <i class="fa-solid fa-circle-info w-5"></i> Tentang
+                        class="flex items-center gap-3 px-3.5 py-2.5 text-sm transition duration-150 {{ request()->routeIs('admin.tentang*') ? 'font-bold text-black bg-gray-50 border-l-2 border-black rounded-r-lg' : 'font-medium text-gray-600 hover:bg-gray-50 hover:text-black rounded-lg' }}">
+                        <i class="fa-solid fa-circle-info w-4 text-center {{ request()->routeIs('admin.tentang*') ? 'text-amber-600' : 'text-gray-400' }}"></i>
+                        <span>Tentang</span>
                     </a>
 
-                    <!-- 2. Kelola Menu (4 Card Makanan) -->
+                    <!-- 2. Kelola Menu -->
                     <a href="{{ route('admin.card-makanan.index') }}"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 {{ request()->routeIs('admin.card-makanan*') ? 'bg-amber-500 text-black font-bold shadow-sm' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
-                        <i class="fa-solid fa-utensils w-5"></i> Kelola Menu
+                        class="flex items-center gap-3 px-3.5 py-2.5 text-sm transition duration-150 {{ request()->routeIs('admin.card-makanan*') ? 'font-bold text-black bg-gray-50 border-l-2 border-black rounded-r-lg' : 'font-medium text-gray-600 hover:bg-gray-50 hover:text-black rounded-lg' }}">
+                        <i class="fa-solid fa-utensils w-4 text-center {{ request()->routeIs('admin.card-makanan*') ? 'text-amber-600' : 'text-gray-400' }}"></i>
+                        <span>Kelola Menu</span>
                     </a>
 
                     <!-- 3. Berita -->
                     <a href="{{ route('admin.berita.index') }}"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 {{ request()->routeIs('admin.berita*') ? 'bg-amber-500 text-black font-bold shadow-sm' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
-                        <i class="fa-solid fa-newspaper w-5"></i> Berita
+                        class="flex items-center gap-3 px-3.5 py-2.5 text-sm transition duration-150 {{ request()->routeIs('admin.berita*') ? 'font-bold text-black bg-gray-50 border-l-2 border-black rounded-r-lg' : 'font-medium text-gray-600 hover:bg-gray-50 hover:text-black rounded-lg' }}">
+                        <i class="fa-solid fa-newspaper w-4 text-center {{ request()->routeIs('admin.berita*') ? 'text-amber-600' : 'text-gray-400' }}"></i>
+                        <span>Berita</span>
                     </a>
 
-                    <!-- 4. Galeri / Makanan -->
+                    <!-- 4. Galeri -->
                     <a href="{{ route('admin.galeri.index') }}"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 {{ request()->routeIs('admin.galeri*') ? 'bg-amber-500 text-black font-bold shadow-sm' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
-                        <i class="fa-solid fa-images w-5"></i> Galeri
+                        class="flex items-center gap-3 px-3.5 py-2.5 text-sm transition duration-150 {{ request()->routeIs('admin.galeri*') ? 'font-bold text-black bg-gray-50 border-l-2 border-black rounded-r-lg' : 'font-medium text-gray-600 hover:bg-gray-50 hover:text-black rounded-lg' }}">
+                        <i class="fa-solid fa-images w-4 text-center {{ request()->routeIs('admin.galeri*') ? 'text-amber-600' : 'text-gray-400' }}"></i>
+                        <span>Galeri</span>
                     </a>
 
                     <!-- 5. Kontak -->
                     <a href="{{ route('admin.kontak.index') }}"
-                        class="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition duration-200 {{ request()->routeIs('admin.kontak*') ? 'bg-amber-500 text-black font-bold shadow-sm' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
+                        class="flex items-center justify-between px-3.5 py-2.5 text-sm transition duration-150 {{ request()->routeIs('admin.kontak*') ? 'font-bold text-black bg-gray-50 border-l-2 border-black rounded-r-lg' : 'font-medium text-gray-600 hover:bg-gray-50 hover:text-black rounded-lg' }}">
                         <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-address-book w-5"></i> Kontak
+                            <i class="fa-solid fa-address-book w-4 text-center {{ request()->routeIs('admin.kontak*') ? 'text-amber-600' : 'text-gray-400' }}"></i>
+                            <span>Kontak</span>
                         </div>
 
                         <!-- Badge Notifikasi Dinamis -->
                         @if (isset($unreadKontak) && $unreadKontak > 0)
-                            <span
-                                class="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full font-bold animate-pulse">New</span>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border border-amber-400 bg-amber-50 text-amber-700">
+                                New
+                            </span>
                         @endif
                     </a>
                 </nav>
             </div>
 
             <!-- Tombol Logout di Bawah Sidebar -->
-            <div class="p-4 border-t border-gray-100">
+            <div class="p-4 border-t border-gray-200">
                 <form action="{{ route('admin.logout') }}" method="POST">
                     @csrf
                     <button type="submit"
-                        class="w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-semibold py-2.5 rounded-xl transition transform hover:scale-105 shadow-md cursor-pointer">
-                        <i class="fa-solid fa-right-from-bracket"></i> Keluar
+                        class="w-full flex items-center justify-center gap-2 bg-white hover:bg-black text-black hover:text-white border border-black text-xs font-bold uppercase tracking-wider py-2.5 rounded-lg transition duration-200 cursor-pointer">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Keluar</span>
                     </button>
                 </form>
             </div>
@@ -77,31 +86,33 @@
 
         <!-- KONTEN UTAMA DI KANAN -->
         <div class="flex-1 flex flex-col overflow-y-auto">
-            <header class="bg-white border-b border-gray-200 px-8 py-4 flex justify-between items-center shadow-sm">
-                <h1 class="text-lg font-bold text-gray-800">@yield('header-title', 'Panel Admin')</h1>
+            <header class="bg-white border-b border-gray-200 px-8 py-4 flex justify-between items-center">
+                <h1 class="text-lg font-extrabold text-black">@yield('header-title', 'Panel Admin')</h1>
                 <div class="flex items-center gap-3">
-                    <span class="text-sm font-medium text-gray-600">Halo, <strong>Admin</strong></span>
+                    <span class="text-sm font-medium text-gray-600">Halo, <strong class="text-black">Admin</strong></span>
                     <a href="{{ url('/') }}" target="_blank"
-                        class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-800 px-3 py-1.5 rounded-lg border border-gray-300 transition transform hover:scale-105">
-                        Lihat Website <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                        class="text-xs font-semibold bg-white hover:bg-gray-50 text-black px-3 py-1.5 rounded-lg border border-gray-300 hover:border-black transition  transition transform hover:scale-105">
+                        Lihat Website <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-amber-600"></i>
                     </a>
                 </div>
             </header>
 
             <main class="p-8 flex-1">
                 @if (session('success'))
-                    <div
-                        class="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 text-green-700 text-sm shadow-sm flex items-center justify-between">
-                        <span>{{ session('success') }}</span>
-                        <i class="fa-solid fa-check-circle"></i>
+                    <div class="mb-6 p-4 rounded-xl bg-white border border-gray-300 border-l-4 border-l-black text-gray-800 text-sm flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-check-circle text-amber-600"></i>
+                            <span>{{ session('success') }}</span>
+                        </div>
                     </div>
                 @endif
 
                 @if (session('error'))
-                    <div
-                        class="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm shadow-sm flex items-center justify-between">
-                        <span>{{ session('error') }}</span>
-                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    <div class="mb-6 p-4 rounded-xl bg-white border border-red-200 border-l-4 border-l-red-600 text-red-700 text-sm flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-triangle-exclamation text-red-600"></i>
+                            <span>{{ session('error') }}</span>
+                        </div>
                     </div>
                 @endif
 

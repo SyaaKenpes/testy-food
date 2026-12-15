@@ -31,7 +31,7 @@
                 @endif
             </form>
             <a href="{{ route('admin.galeri.create') }}"
-                class="bg-amber-500 hover:bg-amber-600 text-black font-bold px-5 py-2.5 rounded-xl transition shadow-md flex items-center space-x-2">
+                class="bg-amber-500 hover:bg-amber-600 text-black font-bold px-5 py-2.5 rounded-xl transition shadow-md flex items-center space-x-2  transition transform hover:scale-105">
                 <span>+ Tambah Galeri Baru</span>
             </a>
         </div>
@@ -58,7 +58,7 @@
                             <td class="py-4 px-4 font-semibold text-gray-900">{{ $galeri->judul }}</td>
                             <td class="py-4 px-4 text-center space-x-3">
                                 <a href="{{ route('admin.galeri.edit', $galeri->id) }}"
-                                    class="text-amber-500 hover:text-amber-600 font-medium hover:text-amber-800 font-semibold">Edit</a>
+                                    class="text-black hover:text-gray-600 font-semibold transition">Edit</a>
                                 <form action="{{ route('admin.galeri.destroy', $galeri->id) }}" method="POST"
                                     class="inline-block"
                                     onsubmit="return confirm('Yakin ingin menghapus foto galeri ini?')">

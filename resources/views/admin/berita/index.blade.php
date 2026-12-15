@@ -4,38 +4,39 @@
 
 @section('content')
     <div class="max-w-7xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-200 p-8 mb-12">
-        <div class="flex justify-between items-center mb-6">
+        <div class="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4 mb-6">
             <div>
                 <h2 class="text-xl font-bold text-gray-900">Daftar Berita Tasty Food</h2>
                 <p class="text-sm text-gray-500 mt-1">Kelola berita utama (hot news) dan berita pendukung di sini.</p>
             </div>
-            <form action="{{ route('admin.berita.index') }}" method="GET" class="flex items-center gap-2">
-                <div class="relative flex-1 sm:w-64">
-                    <span
-                        class="fa-solid fa-magnifying-glass text-gray-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></span>
-                    <input type="text" name="search" value="{{ $search ?? '' }}"
-                        placeholder="Cari judul atau isi berita..."
-                        class="w-full pl-9 pr-3 py-2 text-sm text-gray-700 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition">
-                </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <form action="{{ route('admin.berita.index') }}" method="GET" class="flex items-center gap-2">
+                    <div class="relative flex-1 sm:w-64">
+                        <span
+                            class="fa-solid fa-magnifying-glass text-gray-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></span>
+                        <input type="text" name="search" value="{{ $search ?? '' }}"
+                            placeholder="Cari judul atau isi berita..."
+                            class="w-full pl-9 pr-3 py-2 text-sm text-gray-700 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition">
+                    </div>
 
-                <button type="submit"
-                    class="bg-amber-500 hover:bg-amber-600 text-black font-semibold px-4 py-2 rounded-xl transition text-sm cursor-pointer shrink-0 transition transform hover:scale-105">
-                    Cari
-                </button>
+                    <button type="submit"
+                        class="bg-amber-500 hover:bg-amber-600 text-black font-semibold px-4 py-2 rounded-xl transition text-sm cursor-pointer shrink-0  transition transform hover:scale-105">
+                        Cari
+                    </button>
 
-                @if (!empty($search))
-                    <a href="{{ route('admin.berita.index') }}"
-                        class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium px-3.5 py-2 rounded-xl transition text-sm shrink-0">
-                        Reset
-                    </a>
-                @endif
-            </form>
-            <a href="{{ route('admin.berita.create') }}"
-                class="bg-amber-500 hover:bg-amber-600 text-black font-bold px-5 py-2.5 rounded-xl transition shadow-md transition-transform duration-300 hover:scale-105">
-                + Tambah Berita Baru
-            </a>
+                    @if (!empty($search))
+                        <a href="{{ route('admin.berita.index') }}"
+                            class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium px-3.5 py-2 rounded-xl transition text-sm shrink-0">
+                            Reset
+                        </a>
+                    @endif
+                </form>
+                <a href="{{ route('admin.berita.create') }}"
+                    class="bg-amber-500 hover:bg-amber-600 text-black font-bold px-5 py-2.5 rounded-xl transition shadow-sm shrink-0  transition transform hover:scale-105">
+                    + Tambah Berita Baru
+                </a>
+            </div>
         </div>
-
 
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
@@ -60,11 +61,13 @@
                             <td class="py-4 px-4 font-semibold text-gray-800">{{ $berita->judul }}</td>
                             <td class="py-4 px-4 text-center">
                                 @if ($berita->is_featured == 1)
-                                    <span class="bg-red-100 text-red-600 text-xs font-bold px-3 py-1 rounded-full">Hot News
-                                        (Utama)</span>
+                                    <span class="bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold px-3 py-1 rounded-full">
+                                        Hot News (Utama)
+                                    </span>
                                 @else
-                                    <span
-                                        class="bg-amber-100 text-amber-700 text-xs font-semibold px-3 py-1 rounded-full">Pendukung</span>
+                                    <span class="bg-gray-900 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                                        Pendukung
+                                    </span>
                                 @endif
                             </td>
                             <td class="py-4 px-4 text-center font-bold text-gray-700">
@@ -72,13 +75,13 @@
                             </td>
                             <td class="py-4 px-4 text-center space-x-2">
                                 <a href="{{ route('admin.berita.edit', $berita->id) }}"
-                                    class="text-amber-500 hover:text-amber-600 font-medium hover:text-amber-800 font-semibold">Edit</a>
+                                    class="text-black hover:text-gray-600 font-semibold transition">Edit</a>
                                 <form action="{{ route('admin.berita.destroy', $berita->id) }}" method="POST"
                                     class="inline-block" onsubmit="return confirm('Yakin ingin menghapus berita ini?')">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit"
-                                        class="text-red-600 hover:text-red-800 font-semibold">Hapus</button>
+                                        class="text-red-600 hover:text-red-800 font-semibold cursor-pointer">Hapus</button>
                                 </form>
                             </td>
                         </tr>

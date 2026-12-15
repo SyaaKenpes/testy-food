@@ -25,28 +25,28 @@
     </div>
 
     <!-- 2. BERITA UTAMA (FEATURED NEWS) -->
-    <section class="w-full py-24 bg-white">
-        <div class="max-w-7xl mx-auto px-6 md:px-12">
+    <section class="w-full py-20 bg-white">
+        <div class="w-full px-6 md:px-16">
             @if ($mainBerita)
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                     <!-- Sisi Kiri: Gambar Utama -->
                     <div class="lg:col-span-6">
                         <div
-                            class="h-96 w-full rounded-3xl overflow-hidden shadow-lg border border-gray-100 transition-transform duration-300 hover:scale-105">
+                            class="h-80 md:h-96 w-full rounded-3xl overflow-hidden shadow-lg border border-gray-100 transition-transform duration-300 hover:scale-105">
                             <img src="{{ asset($mainBerita->img) }}"
                                 alt="{{ $mainBerita->judul }}" class="w-full h-full object-cover">
                         </div>
                     </div>
 
                     <!-- Sisi Kanan: Teks & Tombol Baca Selengkapnya -->
-                    <div class="lg:col-span-6 space-y-6">
-                        <h2 class="text-2xl md:text-3xl font-extrabold text-black uppercase leading-snug">
+                    <div class="lg:col-span-6 space-y-5">
+                        <h2 class="text-2xl md:text-4xl font-extrabold text-black uppercase leading-snug">
                             {{ $mainBerita->judul }}
                         </h2>
-                        <p class="text-gray-600 text-base md:text-lg leading-relaxed line-clamp-4">
+                        <p class="text-gray-600 text-base md:text-lg leading-relaxed whitespace-pre-line line-clamp-5">
                             {{ $mainBerita->deskripsi }}
                         </p>
-                        <div class="pt-4">
+                        <div class="pt-3">
                             <a href="{{ route('berita.show', ['id' => $mainBerita->id, 'slug' => \Illuminate\Support\Str::slug($mainBerita->judul)]) }}"
                                 class="inline-block bg-black text-white text-xs md:text-sm font-bold tracking-widest uppercase px-10 py-4 shadow-md transition-transform duration-300 hover:scale-105">
                                 BACA SELENGKAPNYA
@@ -63,18 +63,18 @@
     </section>
 
     <!-- 3. BERITA LAINNYA (GRID SECTION) -->
-    <section class="w-full bg-gray-100 py-24">
-        <div class="max-w-7xl mx-auto px-6 md:px-12">
-            <h2 class="text-3xl md:text-4xl font-black text-black uppercase tracking-wide mb-12">
+    <section class="w-full bg-white py-16 pb-24">
+        <div class="w-full px-6 md:px-16">
+            <h2 class="text-3xl md:text-4xl font-black text-black uppercase tracking-wide mb-10">
                 BERITA LAINNYA
             </h2>
 
             <!-- Grid Card Berita Lainnya -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
                 @if (isset($beritaPendukung) && count($beritaPendukung) > 0)
                     @foreach ($beritaPendukung as $item)
                         <div
-                            class="bg-white rounded-2xl shadow-[0_4px_20px_rgb(0,0,0,0.05)] overflow-hidden flex flex-col justify-between border border-gray-100 transition-transform duration-300 hover:scale-105">
+                            class="bg-white rounded-2xl shadow-[0_4px_20px_rgb(0,0,0,0.06)] overflow-hidden flex flex-col justify-between border border-gray-100 transition-transform duration-300 hover:scale-105">
                             <div>
                                 <div class="h-48 w-full overflow-hidden">
                                     <img src="{{ asset($item->img) }}" alt="{{ $item->judul }}"
