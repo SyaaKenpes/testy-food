@@ -16,6 +16,7 @@ class Berita extends Model
         'deskripsi',
         'img',
         'is_featured',
+        'status',
         'urutan',
     ];
 }
