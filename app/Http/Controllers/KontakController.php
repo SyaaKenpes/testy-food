@@ -33,7 +33,7 @@ class KontakController extends Controller
             'subject'   => 'required|string|max:255',
             'nama'      => 'required|string|max:255',
             'email'     => 'required|email|max:255',
-            'pesan'     => 'required|string|max:255',
+            'pesan'     => 'required|string|max:1000',
         ]);
 
         Kontak::create([

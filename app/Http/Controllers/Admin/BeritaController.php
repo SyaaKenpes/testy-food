@@ -12,7 +12,6 @@ class BeritaController extends Controller
     public function index(Request $request)
     {
         $search = trim((string) $request->input('search'));
-
         $baseQuery = Berita::query()
             ->when($search !== '', function ($query) use ($search) {
                 $query->where(function ($subQuery) use ($search) {

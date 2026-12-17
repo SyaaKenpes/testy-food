@@ -22,25 +22,25 @@
                         </div>
 
                         <button type="submit"
-                            class="bg-amber-500 hover:bg-amber-600 text-black font-semibold px-4 py-2 rounded-xl transition text-sm cursor-pointer shrink-0">
+                            class="bg-amber-500 hover:bg-amber-600 text-black font-semibold px-4 py-2 rounded-xl transition-transform duration-300 hover:scale-105 text-sm cursor-pointer shrink-0">
                             Cari
                         </button>
 
                         @if (!empty($search))
                             <a href="{{ route('admin.berita.index') }}"
-                                class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium px-3.5 py-2 rounded-xl transition text-sm shrink-0">
+                                class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium px-3.5 py-2 rounded-xl transition-transform duration-300 hover:scale-105 text-sm shrink-0">
                                 Reset
                             </a>
                         @endif
                     </form>
                     <a href="{{ route('admin.berita.create') }}"
-                        class="bg-amber-500 hover:bg-amber-600 text-black font-bold px-5 py-2.5 rounded-xl transition shadow-sm shrink-0">
+                        class="bg-amber-500 hover:bg-amber-600 text-black font-bold px-5 py-2.5 rounded-xl transition-transform duration-300 hover:scale-105 shadow-sm shrink-0">
                         + Tambah Berita Baru
                     </a>
                 </div>
             </div>
 
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto lg:overflow-visible">
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="border-b border-gray-200 text-gray-400 text-xs uppercase tracking-wider">
@@ -54,12 +54,12 @@
                     </thead>
                     <tbody class="divide-y divide-gray-100 text-sm">
                         @forelse($beritas as $index => $berita)
-                            <tr class="hover:bg-gray-50">
+                            <tr class="hover:bg-gray-50 transition-transform duration-300 hover:scale-[1.02]">
                                 <td class="py-4 px-4 text-gray-500">{{ $index + 1 }}</td>
                                 <td class="py-4 px-4">
                                     @if ($berita->img)
                                         <img src="{{ asset($berita->img) }}" alt="{{ $berita->judul }}"
-                                            class="w-16 h-12 object-cover rounded-lg shadow-sm">
+                                            class="w-16 h-12 object-cover rounded-lg shadow-sm transition-transform duration-300 hover:scale-110">
                                     @else
                                         <span class="text-gray-400 text-xs">-</span>
                                     @endif
@@ -67,11 +67,11 @@
                                 <td class="py-4 px-4 font-semibold text-gray-800">{{ $berita->judul }}</td>
                                 <td class="py-4 px-4 text-center">
                                     @if ($berita->is_featured == 1)
-                                        <span class="bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold px-3 py-1 rounded-full">
+                                        <span class="inline-block bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold px-3 py-1 rounded-full transition-transform duration-300 hover:scale-105">
                                             Hot News (Utama)
                                         </span>
                                     @else
-                                        <span class="bg-gray-900 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                                        <span class="inline-block bg-gray-900 text-white text-xs font-semibold px-3 py-1 rounded-full transition-transform duration-300 hover:scale-105">
                                             Pendukung
                                         </span>
                                     @endif
@@ -81,13 +81,13 @@
                                 </td>
                                 <td class="py-4 px-4 text-center space-x-2">
                                     <a href="{{ route('admin.berita.edit', $berita->id) }}"
-                                        class="text-black hover:text-gray-600 font-semibold transition">Edit</a>
+                                        class="inline-block text-black hover:text-gray-600 font-semibold transition-transform duration-300 hover:scale-105">Edit</a>
                                     <form action="{{ route('admin.berita.destroy', $berita->id) }}" method="POST"
                                         class="inline-block" onsubmit="return confirm('Yakin ingin menghapus berita ini?')">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit"
-                                            class="text-red-600 hover:text-red-800 font-semibold cursor-pointer">Hapus</button>
+                                            class="inline-block text-red-600 hover:text-red-800 font-semibold cursor-pointer transition-transform duration-300 hover:scale-105">Hapus</button>
                                     </form>
                                 </td>
                             </tr>
@@ -108,7 +108,7 @@
                 <p class="text-sm text-gray-500 mt-1">Rancangan berita yang belum dipublikasikan dan tidak tampil di halaman publik.</p>
             </div>
 
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto lg:overflow-visible">
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="border-b border-gray-200 text-gray-400 text-xs uppercase tracking-wider">
@@ -122,12 +122,12 @@
                     </thead>
                     <tbody class="divide-y divide-gray-100 text-sm">
                         @forelse($drafts as $index => $draft)
-                            <tr class="hover:bg-gray-50">
+                            <tr class="hover:bg-gray-50 transition-transform duration-300 hover:scale-[1.02]">
                                 <td class="py-4 px-4 text-gray-500">{{ $index + 1 }}</td>
                                 <td class="py-4 px-4">
                                     @if ($draft->img)
                                         <img src="{{ asset($draft->img) }}" alt="{{ $draft->judul ?? 'Draft' }}"
-                                            class="w-16 h-12 object-cover rounded-lg shadow-sm">
+                                            class="w-16 h-12 object-cover rounded-lg shadow-sm transition-transform duration-300 hover:scale-110">
                                     @else
                                         <span class="text-gray-400 text-xs">-</span>
                                     @endif
@@ -139,13 +139,13 @@
                                 <td class="py-4 px-4 text-center font-bold text-gray-500">-</td>
                                 <td class="py-4 px-4 text-center space-x-2">
                                     <a href="{{ route('admin.berita.edit', $draft->id) }}"
-                                        class="text-black hover:text-gray-600 font-semibold transition">Edit</a>
+                                        class="inline-block text-black hover:text-gray-600 font-semibold transition-transform duration-300 hover:scale-105">Edit</a>
                                     <form action="{{ route('admin.berita.destroy', $draft->id) }}" method="POST"
                                         class="inline-block" onsubmit="return confirm('Yakin ingin menghapus draft ini?')">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit"
-                                            class="text-red-600 hover:text-red-800 font-semibold cursor-pointer">Hapus</button>
+                                            class="inline-block text-red-600 hover:text-red-800 font-semibold cursor-pointer transition-transform duration-300 hover:scale-105">Hapus</button>
                                     </form>
                                 </td>
                             </tr>

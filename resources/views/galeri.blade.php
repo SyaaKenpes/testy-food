@@ -120,6 +120,3 @@
 </body>
 
 </html>
-```[cite: 11, 13]
-
-Silakan coba pasang di `galeri.blade.php` lalu cek hasilnya—kalau ukurannya sudah pas di mata, bagian mana lagi yang mau lanjut kita rapikan?

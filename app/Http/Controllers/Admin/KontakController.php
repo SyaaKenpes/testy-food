@@ -4,21 +4,34 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Kontak;
-use Illuminate\Http\Request;
 
 class KontakController extends Controller
 {
-    // Menampilkan daftar pesan masuk dari pengunjung
     public function index()
     {
-        // Tandai pesan yang belum terbaca
-        Kontak::where('is_read', 0)->update(['is_read' => 1]);
-
         $kontaks = Kontak::latest()->get();
+
         return view('admin.kontak.index', compact('kontaks'));
     }
 
-    // Menghapus pesan
+    public function baca($id)
+    {
+        $kontak = Kontak::findOrFail($id);
+
+        if (!$kontak->is_read) {
+            $kontak->update(['is_read' => 1]);
+        }
+
+        return response()->json([
+            'id' => $kontak->id,
+            'nama' => $kontak->nama,
+            'email' => $kontak->email,
+            'subject' => $kontak->subject,
+            'pesan' => $kontak->pesan,
+            'tanggal' => $kontak->created_at?->format('d M Y, H:i'),
+        ]);
+    }
+
     public function destroy($id)
     {
         $kontak = Kontak::findOrFail($id);

@@ -27,7 +27,7 @@ class AuthController extends Controller
             $request->session()->regenerate();
 
             // Redirect ke halaman dashboard admin jika sukses
-            return redirect()->route('admin.tentang.index')->with('success', 'Berhasil masuk ke panel admin!');
+            return redirect()->route('admin.dashboard.index')->with('success', 'Berhasil masuk ke panel admin!');
         }
 
         // Jika gagal, kembali ke halaman login dengan pesan error
